@@ -126,7 +126,7 @@ void HttpRequest::ThreadFunction()
     if (postData_.Empty())
     {
         connection = mg_download(host.CString(), port, protocol.Compare("https", false) >= 0 ? 1 : 0, errorBuffer, sizeof(errorBuffer),
-            "%s %s HTTP/1.0\r\n"
+            "%s %s HTTP/1.1\r\n"
             "Host: %s\r\n"
             "%s"
             "\r\n", verb_.CString(), path.CString(), host.CString(), headersStr.CString());
@@ -134,7 +134,7 @@ void HttpRequest::ThreadFunction()
     else
     {
         connection = mg_download(host.CString(), port, protocol.Compare("https", false) >= 0 ? 1 : 0, errorBuffer, sizeof(errorBuffer),
-            "%s %s HTTP/1.0\r\n"
+            "%s %s HTTP/1.1\r\n"
             "Host: %s\r\n"
             "%s"
             "Content-Length: %d\r\n"
