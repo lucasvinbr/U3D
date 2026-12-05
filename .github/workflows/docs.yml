@@ -1,10 +1,10 @@
 name: 📖 Documentation
-#on:
-#  push:
-#    branches:
-#      - master
-#      - 'releases/**'
-#  workflow_dispatch: ~
+on:
+ # push:
+ #   branches:
+ #     - master
+ #     - 'releases/**'
+ workflow_dispatch: ~
 
 concurrency:
   group: ci-${{github.actor}}-${{github.head_ref || github.run_number}}-${{github.ref}}-docs
